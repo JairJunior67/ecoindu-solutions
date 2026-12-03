@@ -91,7 +91,7 @@ export default function App() {
               className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 transition shadow-lg shadow-emerald-500/20 cursor-pointer"
             >
               <PhoneCall className="w-4 h-4" />
-              Falar com Engenheiro
+              Falar com Consultor
             </button>
           </div>
 
