@@ -441,7 +441,7 @@ export default function App() {
               </div>
 
               <h2 className="text-3xl font-extrabold text-white">
-                Eng. Jair da Silva Junior
+                Eletrotécnico Industrial Jair da Silva Junior
               </h2>
               <p className="text-emerald-400 font-semibold text-base">
                 Mestre em Eficiência Energética e Sustentabilidade (PPGEES / UFMS) • CREA-MS Ativo
