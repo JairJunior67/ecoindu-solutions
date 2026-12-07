@@ -183,16 +183,15 @@ export default function App() {
 
       {/* Hero Section com Foto de Painéis Solares ao Entardecer */}
       <section id="offgrid" className="relative overflow-hidden pt-16 pb-24 lg:pt-24 lg:pb-32 isolate">
-        {/* Foto de Fundo */}
+        {/* Foto de Fundo com mais brilho e nitidez */}
         <img
           src="/images/hero-solar.jpg"
           alt="Painéis solares ao entardecer"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-45 z-0 pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-75 z-0 pointer-events-none"
         />
-        {/* Camadas de degradê da paleta oficial para leitura perfeita */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1120] via-[#0B1120]/80 to-[#0B1120]/45 z-[1] pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-[#0B1120]/70 z-[1] pointer-events-none" />
-
+        {/* Degradê mais leve para deixar o pôr do sol aparecer */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1120]/90 via-[#0B1120]/55 to-transparent z-[1] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-[#0B1120]/40 z-[1] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
