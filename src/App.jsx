@@ -84,13 +84,13 @@ export default function App() {
   // Número comercial da ECOINDU Solutions
   const whatsappNumber = '5567993035810';
 
-  const openWhatsApp = (message) => {
+  const openWhatsApp = (message: string) => {
     const encoded = encodeURIComponent(message);
     window.open(`https://wa.me/${whatsappNumber}?text=${encoded}`, '_blank');
   };
 
   // Fatores estimados de conversão (pirólise lenta em escala compacta)
-  const factors = {
+  const factors: Record<string, { label: string; biocharYield: number; co2Factor: number }> = {
     madeira: { label: 'Resíduos Madeireiros / Poda', biocharYield: 0.32, co2Factor: 2.65 },
     agricola: { label: 'Resíduos Agrícolas / Casca / Bagaço', biocharYield: 0.28, co2Factor: 2.30 },
     esterco: { label: 'Biomassa Agroindustrial / Cama', biocharYield: 0.35, co2Factor: 2.10 },
@@ -98,10 +98,10 @@ export default function App() {
 
   const currentFactor = factors[biomassType];
   const estimatedBiochar = (biomassTons * currentFactor.biocharYield).toFixed(1);
-  const estimatedCO2Sequestered = (estimatedBiochar * currentFactor.co2Factor).toFixed(1);
-  const treesEquivalent = Math.round(estimatedCO2Sequestered * 7.14);
+  const estimatedCO2Sequestered = (Number(estimatedBiochar) * currentFactor.co2Factor).toFixed(1);
+  const treesEquivalent = Math.round(Number(estimatedCO2Sequestered) * 7.14);
 
-  const handleSendSimulation = (e) => {
+  const handleSendSimulation = (e: React.FormEvent) => {
     e.preventDefault();
     const msg = `Olá! Fiz uma simulação na Calculadora da ECOINDU Solutions:\n` +
       `• Nome: ${leadName || 'Produtor / Empresa'}\n` +
@@ -130,7 +130,7 @@ export default function App() {
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 tracking-wider">
-                Energia Off-Grid • Engenharia • Descarbonização
+                Energia Off-Grid • Consultoria • Descarbonização
               </p>
             </div>
           </a>
@@ -138,7 +138,7 @@ export default function App() {
           {/* Menu Desktop */}
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
             <a href="#offgrid" className="hover:text-amber-400 transition">Off-Grid & Baterias</a>
-            <a href="#solucoes" className="hover:text-emerald-400 transition">Engenharia & Indústria</a>
+            <a href="#solucoes" className="hover:text-emerald-400 transition">Projetos & Indústria</a>
             <a href="#calculadora" className="hover:text-emerald-400 transition">Calculadora Carbono</a>
             <a href="#autoridade" className="hover:text-emerald-400 transition">Pesquisa & CREA-MS</a>
           </nav>
@@ -167,7 +167,7 @@ export default function App() {
         {mobileMenuOpen && (
           <div className="md:hidden bg-[#0F172A] border-b border-emerald-500/20 px-4 pt-3 pb-6 space-y-3">
             <a href="#offgrid" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-200 hover:text-amber-400">Off-Grid & Baterias</a>
-            <a href="#solucoes" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-200 hover:text-emerald-400">Engenharia & Indústria</a>
+            <a href="#solucoes" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-200 hover:text-emerald-400">Projetos & Indústria</a>
             <a href="#calculadora" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-200 hover:text-emerald-400">Calculadora Carbono</a>
             <a href="#autoridade" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-200 hover:text-emerald-400">Pesquisa & CREA-MS</a>
             <button
@@ -181,35 +181,33 @@ export default function App() {
         )}
       </header>
 
-      {/* Hero Section com iluminação dupla (Esmeralda + Âmbar da Logo) */}
+      {/* Hero Section com Foto de Painéis Solares ao Entardecer */}
       <section id="offgrid" className="relative overflow-hidden pt-16 pb-24 lg:pt-24 lg:pb-32">
-        {/* Efeitos de luz de fundo */}
-        <div className="absolute -top-24 -left-24 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl -z-10" />
-        <div className="absolute top-12 right-0 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-3xl -z-10" />
+        {/* Foto de Fundo (ajuste para .jpg caso tenha renomeado com .jpg) */}
         <div
-          className="absolute inset-0 opacity-[0.04] -z-10"
-          style={{
-            backgroundImage: 'radial-gradient(#22C55E 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-35 -z-20"
+          style={{ backgroundImage: "url('/images/hero-solar.jpg')" }}
         />
+        {/* Camadas de degradê da paleta oficial para leitura perfeita */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1120] via-[#0B1120]/85 to-[#0B1120]/60 -z-10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-[#0B1120]/75 -z-10" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 backdrop-blur-sm border border-amber-500/40 text-amber-300 text-xs font-semibold">
                 <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />
                 Alerta Setor Elétrico: Bloqueio de Injeção Fotovoltaica na Rede
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1] drop-shadow-sm">
                 Não perca a energia que o seu telhado já gera. Migre para o{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-green-400 to-amber-400">
                   Off-Grid Inteligente.
                 </span>
               </h1>
 
-              <p className="text-lg text-slate-300 leading-relaxed max-w-2xl">
+              <p className="text-lg text-slate-200 leading-relaxed max-w-2xl">
                 Com as restrições e cortes de injeção na rede elétrica nacional, sistemas solares puramente On-Grid perdem eficiência financeira. Projetamos o <strong className="text-white">retrofit com inversores Off-Grid/Híbridos e bancos de baterias</strong> para você armazenar sua própria energia com segurança e autonomia total.
               </p>
 
@@ -220,7 +218,7 @@ export default function App() {
                       'Olá! Já tenho sistema solar On-Grid (ou quero instalar) e tenho interesse em orçamento de Inversor Off-Grid e Banco de Baterias.'
                     )
                   }
-                  className="bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-yellow-300 text-[#0B1120] font-extrabold px-7 py-4 rounded-xl text-base flex items-center justify-center gap-2 transition shadow-xl shadow-amber-500/20 cursor-pointer"
+                  className="bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-yellow-300 text-[#0B1120] font-extrabold px-7 py-4 rounded-xl text-base flex items-center justify-center gap-2 transition shadow-xl shadow-amber-500/25 cursor-pointer"
                 >
                   Dimensionar Meu Banco de Baterias
                   <ArrowRight className="w-5 h-5" />
@@ -228,14 +226,14 @@ export default function App() {
 
                 <a
                   href="#calculadora"
-                  className="bg-[#111827]/90 hover:bg-[#1E293B] border border-emerald-500/30 text-white font-semibold px-7 py-4 rounded-xl text-base flex items-center justify-center gap-2 transition"
+                  className="bg-[#111827]/85 hover:bg-[#1E293B] backdrop-blur-md border border-emerald-500/40 text-white font-semibold px-7 py-4 rounded-xl text-base flex items-center justify-center gap-2 transition"
                 >
                   <Calculator className="w-5 h-5 text-emerald-400" />
                   Simular Captura de Carbono
                 </a>
               </div>
 
-              <div className="pt-4 flex flex-wrap items-center gap-6 text-xs text-slate-400">
+              <div className="pt-4 flex flex-wrap items-center gap-6 text-xs text-slate-300">
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   Homologado em Distribuidora Fotovoltaica
@@ -249,7 +247,7 @@ export default function App() {
 
             {/* Card de Destaque Técnico */}
             <div className="lg:col-span-5">
-              <div className="bg-[#111827]/90 backdrop-blur-md border border-emerald-500/25 rounded-2xl p-6 sm:p-8 shadow-2xl shadow-emerald-950/50 space-y-6 relative overflow-hidden">
+              <div className="bg-[#111827]/85 backdrop-blur-xl border border-emerald-500/30 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
                 <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-500 via-green-400 to-amber-400" />
 
                 <div className="flex items-center justify-between border-b border-slate-800 pb-4">
@@ -261,12 +259,12 @@ export default function App() {
                       Blindagem Contra Cortes na Rede
                     </h2>
                   </div>
-                  <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center">
                     <BatteryCharging className="w-6 h-6 text-amber-400" />
                   </div>
                 </div>
 
-                <ul className="space-y-4 text-sm text-slate-300">
+                <ul className="space-y-4 text-sm text-slate-200">
                   <li className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                     <span>
@@ -293,7 +291,7 @@ export default function App() {
                       'Olá! Quero avaliar a conversão do meu sistema On-Grid atual para sistema com Baterias.'
                     )
                   }
-                  className="w-full bg-[#1E293B] hover:bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold py-3.5 rounded-xl text-sm transition cursor-pointer"
+                  className="w-full bg-[#1E293B]/90 hover:bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold py-3.5 rounded-xl text-sm transition cursor-pointer"
                 >
                   Solicitar Estudo de Viabilidade →
                 </button>
@@ -303,7 +301,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* Pilares de Engenharia e Negócios */}
+      {/* Pilares de Soluções e Negócios */}
       <section id="solucoes" className="py-20 bg-[#0F172A]/70 border-y border-emerald-500/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-14">
