@@ -186,7 +186,7 @@ export default function App() {
         {/* Foto de Fundo (ajuste para .jpg caso tenha renomeado com .jpg) */}
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-35 -z-20"
-          style={{ backgroundImage: "url('/images/hero-solar.jpeg')" }}
+          style={{ backgroundImage: "url('/images/hero-solar.jpg')" }}
         />
         {/* Camadas de degradê da paleta oficial para leitura perfeita */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B1120] via-[#0B1120]/85 to-[#0B1120]/60 -z-10" />
