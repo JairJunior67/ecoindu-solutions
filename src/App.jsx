@@ -48,7 +48,7 @@ export default function App() {
 
   const handleSendSimulation = (e) => {
     e.preventDefault();
-    const msg = `Olá, Eng. Jair! Fiz uma simulação na Calculadora da ECOINDU Solutions:\n` +
+    const msg = `Olá! Fiz uma simulação na Calculadora da ECOINDU Solutions:\n` +
       `• Nome: ${leadName || 'Produtor / Empresa'}\n` +
       `• Cidade/UF: ${leadCity || 'Não informada'}\n` +
       `• Biomassa: ${biomassTons} t/mês (${currentFactor.label})\n` +
@@ -87,7 +87,7 @@ export default function App() {
 
           <div className="hidden md:flex items-center gap-3">
             <button
-              onClick={() => openWhatsApp('Olá, Eng. Jair! Vi o site da ECOINDU Solutions e gostaria de solicitar um atendimento técnico.')}
+              onClick={() => openWhatsApp('Olá! Vi o site da ECOINDU Solutions e gostaria de solicitar um atendimento técnico.')}
               className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 transition shadow-lg shadow-emerald-500/20 cursor-pointer"
             >
               <PhoneCall className="w-4 h-4" />
@@ -113,7 +113,7 @@ export default function App() {
             <a href="#calculadora" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-200 hover:text-emerald-400">Calculadora Carbono</a>
             <a href="#autoridade" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-200 hover:text-emerald-400">Pesquisa & CREA-MS</a>
             <button
-              onClick={() => openWhatsApp('Olá, Eng. Jair! Vi o site da ECOINDU Solutions e gostaria de solicitar um orçamento.')}
+              onClick={() => openWhatsApp('Olá! Vi o site da ECOINDU Solutions e gostaria de solicitar um orçamento.')}
               className="w-full bg-emerald-500 text-slate-950 font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2 mt-2"
             >
               <PhoneCall className="w-4 h-4" />
@@ -150,7 +150,7 @@ export default function App() {
                 <button
                   onClick={() =>
                     openWhatsApp(
-                      'Olá, Eng. Jair! Já tenho sistema solar On-Grid (ou quero instalar) e tenho interesse em orçamento de Inversor Off-Grid e Banco de Baterias.'
+                      'Olá! Já tenho sistema solar On-Grid (ou quero instalar) e tenho interesse em orçamento de Inversor Off-Grid e Banco de Baterias.'
                     )
                   }
                   className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-7 py-4 rounded-xl text-base flex items-center justify-center gap-2 transition shadow-xl shadow-emerald-500/20 cursor-pointer"
@@ -221,7 +221,7 @@ export default function App() {
                 <button
                   onClick={() =>
                     openWhatsApp(
-                      'Olá, Eng. Jair! Quero avaliar a conversão do meu sistema On-Grid atual para sistema com Baterias.'
+                      'Olá! Quero avaliar a conversão do meu sistema On-Grid atual para sistema com Baterias.'
                     )
                   }
                   className="w-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-400 font-bold py-3.5 rounded-xl text-sm transition cursor-pointer"
@@ -262,7 +262,7 @@ export default function App() {
               </div>
               <button
                 onClick={() =>
-                  openWhatsApp('Olá, Eng. Jair! Gostaria de cotar inversores Off-Grid e banco de baterias.')
+                  openWhatsApp('Olá! Gostaria de cotar inversores Off-Grid e banco de baterias.')
                 }
                 className="mt-6 text-emerald-400 hover:text-emerald-300 text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
               >
@@ -285,7 +285,7 @@ export default function App() {
               </div>
               <button
                 onClick={() =>
-                  openWhatsApp('Olá, Eng. Jair! Preciso de suporte em projeto elétrico / eficiência energética.')
+                  openWhatsApp('Olá! Preciso de suporte em projeto elétrico / eficiência energética.')
                 }
                 className="mt-6 text-cyan-400 hover:text-cyan-300 text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
               >
