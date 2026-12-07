@@ -84,13 +84,13 @@ export default function App() {
   // Número comercial da ECOINDU Solutions
   const whatsappNumber = '5567993035810';
 
-  const openWhatsApp = (message: string) => {
+  const openWhatsApp = (message) => {
     const encoded = encodeURIComponent(message);
     window.open(`https://wa.me/${whatsappNumber}?text=${encoded}`, '_blank');
   };
 
   // Fatores estimados de conversão (pirólise lenta em escala compacta)
-  const factors: Record<string, { label: string; biocharYield: number; co2Factor: number }> = {
+  const factors = {
     madeira: { label: 'Resíduos Madeireiros / Poda', biocharYield: 0.32, co2Factor: 2.65 },
     agricola: { label: 'Resíduos Agrícolas / Casca / Bagaço', biocharYield: 0.28, co2Factor: 2.30 },
     esterco: { label: 'Biomassa Agroindustrial / Cama', biocharYield: 0.35, co2Factor: 2.10 },
@@ -101,7 +101,7 @@ export default function App() {
   const estimatedCO2Sequestered = (Number(estimatedBiochar) * currentFactor.co2Factor).toFixed(1);
   const treesEquivalent = Math.round(Number(estimatedCO2Sequestered) * 7.14);
 
-  const handleSendSimulation = (e: React.FormEvent) => {
+  const handleSendSimulation = (e) => {
     e.preventDefault();
     const msg = `Olá! Fiz uma simulação na Calculadora da ECOINDU Solutions:\n` +
       `• Nome: ${leadName || 'Produtor / Empresa'}\n` +
@@ -186,7 +186,7 @@ export default function App() {
         {/* Foto de Fundo (ajuste para .jpg caso tenha renomeado com .jpg) */}
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-35 -z-20"
-          style={{ backgroundImage: "url('/images/hero-solar.jpg')" }}
+          style={{ backgroundImage: "url('/images/hero-solar.jpeg')" }}
         />
         {/* Camadas de degradê da paleta oficial para leitura perfeita */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B1120] via-[#0B1120]/85 to-[#0B1120]/60 -z-10" />
