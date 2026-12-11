@@ -246,7 +246,7 @@ export default function App() {
           poster="/images/hero-solar.jpg"
           className="absolute inset-0 w-full h-full object-cover scale-110 opacity-70 z-0 pointer-events-none"
         >
-          <source src="/videos/hero-impacto.mp4" type="video/mp4" />
+          <source src="/hero-impacto.mp4" type="video/mp4" />
         </video>
 
         {/* Camadas de contraste para leitura nítida da logo e do manifesto */}
