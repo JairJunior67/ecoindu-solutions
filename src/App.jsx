@@ -239,6 +239,7 @@ export default function App() {
       <section className="relative min-h-[88vh] flex items-center justify-center overflow-hidden isolate border-b border-emerald-500/20">
         {/* Vídeo de Fundo (scale-110 oculta as marcas d'água nos cantos) */}
         <video
+        src="/hero-impacto.mp4"
           autoPlay
           muted
           loop
@@ -649,6 +650,7 @@ export default function App() {
                       step="5"
                       value={biomassTons}
                       onChange={(e) => setBiomassTons(Number(e.target.value))}
+                      onInput={(e) => setBiomassTons(Number(e.target.value))}
                       className="w-full accent-emerald-500 cursor-pointer"
                     />
                     <div className="flex justify-between text-xs text-slate-500 mt-1">
@@ -691,6 +693,7 @@ export default function App() {
                       placeholder="Seu nome ou propriedade"
                       value={leadName}
                       onChange={(e) => setLeadName(e.target.value)}
+                      onInput={(e) => setLeadName(e.target.value)}
                       className="bg-[#111827] border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
                     />
                     <input
@@ -698,6 +701,7 @@ export default function App() {
                       placeholder="Cidade / UF (ex: Campo Grande-MS)"
                       value={leadCity}
                       onChange={(e) => setLeadCity(e.target.value)}
+                      onInput={(e) => setLeadCity(e.target.value)}
                       className="bg-[#111827] border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
                     />
                   </div>
