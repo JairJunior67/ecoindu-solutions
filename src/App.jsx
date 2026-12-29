@@ -761,8 +761,9 @@ export default function App() {
               </div>
             </div>
 
-            {/* Card do Artigo Publicado */}
-            <div className="lg:col-span-6">
+            {/* Cards das Publicações */}
+            <div className="lg:col-span-6 space-y-6">
+              {/* Card 1: Artigo Publicado */}
               <div className="bg-[#0B1120] border border-emerald-500/30 rounded-2xl p-6 sm:p-8 shadow-xl space-y-5">
                 <div className="flex items-center justify-between">
                   <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold">
@@ -790,6 +791,39 @@ export default function App() {
                     className="inline-flex items-center gap-2 bg-[#111827] hover:bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold px-4 py-2.5 rounded-xl text-xs transition"
                   >
                     Acessar Artigo Publicado
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Card 2: Capítulo de E-book */}
+              <div className="bg-[#0B1120] border border-amber-500/30 rounded-2xl p-6 sm:p-8 shadow-xl space-y-5">
+                <div className="flex items-center justify-between">
+                  <span className="px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-bold">
+                    Capítulo de E-book • 2025
+                  </span>
+                  <FileText className="w-5 h-5 text-amber-400" />
+                </div>
+
+                <h3 className="text-xl font-bold text-white leading-snug">
+                  “Capítulo 16: Aproveitamento do Calor em Churrasqueiras para Cogeração de Energia”
+                </h3>
+
+                <p className="text-slate-400 text-sm leading-relaxed">
+                  Publicado na obra <em>Ciência e Tecnologia Interdisciplinar: Progressos e Evidências</em> (Even3 Publicações). Estudo voltado ao reaproveitamento térmico residual para geração de energia, demonstrando soluções práticas de eficiência energética e cogeração.
+                </p>
+
+                <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800">
+                  <span className="text-xs font-mono text-slate-400">
+                    ISBN: 978-65-272-1423-6
+                  </span>
+                  <a
+                    href="https://static.even3.com/even3publicacoes-assets/book/2025032302355486855cienciaetecnologiainterdisciplinarprogressoseevidencia.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-[#111827] hover:bg-amber-500/15 border border-amber-500/30 text-amber-400 font-bold px-4 py-2.5 rounded-xl text-xs transition"
+                  >
+                    Acessar E-book (Cap. 16)
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
