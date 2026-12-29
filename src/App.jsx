@@ -121,7 +121,7 @@ export default function App() {
     {
       id: 'residuos',
       badge: 'Resíduos & Solo',
-      image: '/images/biochar-impacto.jpg',
+      image: '/images/biochar-impacto.jpeg',
       fallbackGradient: 'from-rose-950/60 via-[#0F172A] to-emerald-950/60',
       icon: Flame,
       problemTitle: 'A Ferida: Aterros Saturados e Emissão de Metano',
@@ -136,7 +136,7 @@ export default function App() {
     {
       id: 'energia',
       badge: 'Matriz Energética',
-      image: '/images/energia-solar-offgrid.jpg',
+      image: '/images/energia-solar-offgrid.jpeg',
       fallbackGradient: 'from-amber-950/60 via-[#0F172A] to-emerald-950/60',
       icon: Zap,
       problemTitle: 'A Ferida: Queima Fóssil e Redes Elétricas Travadas',
@@ -151,7 +151,7 @@ export default function App() {
     {
       id: 'eficiencia',
       badge: 'Indústria & Operação',
-      image: '/images/engenharia-eletrica.jpg',
+      image: '/images/engenharia-eletrica.jpeg',
       fallbackGradient: 'from-slate-900 via-[#0F172A] to-emerald-950/60',
       icon: Factory,
       problemTitle: 'A Ferida: Desperdício Energético Invisível',
