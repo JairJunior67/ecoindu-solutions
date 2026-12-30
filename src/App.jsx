@@ -522,20 +522,27 @@ export default function App() {
       </section>
 
       {/* Pilares de Soluções e Negócios */}
-      <section id="solucoes" className="py-20 bg-[#0F172A]/70 border-y border-emerald-500/15">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="solucoes" className="relative overflow-hidden py-20 isolate border-y border-emerald-500/15">
+        <img
+          src="/images/fundo-ceu.jpeg"
+          alt="Céu aberto sobre área rural"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-95 z-0 pointer-events-none"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0B1120]/40 via-[#0B1120]/20 to-[#0B1120]/45 z-[1] pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mb-14">
-            <p className="text-emerald-400 font-bold text-sm uppercase tracking-wider">
+            <p className="text-emerald-300 font-bold text-sm uppercase tracking-wider drop-shadow-sm">
               Portfólio Integrado de Soluções
             </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2 drop-shadow-md">
               Consultoria técnica para reduzir custos energéticos e gerar receita sustentável
             </h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {/* Pilar 1 */}
-            <div className="bg-[#0B1120] border border-slate-800 hover:border-amber-500/40 rounded-2xl p-7 flex flex-col justify-between transition group">
+            <div className="bg-[#0B1120]/85 backdrop-blur-md border border-slate-700/80 hover:border-amber-500/50 rounded-2xl p-7 flex flex-col justify-between transition group shadow-xl">
               <div className="space-y-4">
                 <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 group-hover:scale-105 transition">
                   <BatteryCharging className="w-6 h-6" />
@@ -543,7 +550,7 @@ export default function App() {
                 <h3 className="text-xl font-bold text-white">
                   Sistemas Off-Grid & Armazenamento (BESS)
                 </h3>
-                <p className="text-slate-400 text-sm leading-relaxed">
+                <p className="text-slate-300 text-sm leading-relaxed">
                   Fornecimento e dimensionamento de inversores Off-Grid, controladores e bancos de baterias estacionárias/lítio. Ideal para quem já possui energia solar On-Grid e busca independência da rede ou atendimento em áreas remotas.
                 </p>
               </div>
@@ -558,7 +565,7 @@ export default function App() {
             </div>
 
             {/* Pilar 2 */}
-            <div className="bg-[#0B1120] border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-7 flex flex-col justify-between transition group">
+            <div className="bg-[#0B1120]/85 backdrop-blur-md border border-slate-700/80 hover:border-emerald-500/50 rounded-2xl p-7 flex flex-col justify-between transition group shadow-xl">
               <div className="space-y-4">
                 <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition">
                   <Factory className="w-6 h-6" />
@@ -566,7 +573,7 @@ export default function App() {
                 <h3 className="text-xl font-bold text-white">
                   Projetos Elétricos & Eficiência Industrial
                 </h3>
-                <p className="text-slate-400 text-sm leading-relaxed">
+                <p className="text-slate-300 text-sm leading-relaxed">
                   Projetos elétricos comerciais e industriais, parametrização de acionamentos e inversores de frequência, correção de fator de potência, diagnóstico energético e experiência prática aplicada na indústria de transformação do plástico.
                 </p>
               </div>
@@ -581,7 +588,7 @@ export default function App() {
             </div>
 
             {/* Pilar 3 */}
-            <div className="bg-[#0B1120] border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-7 flex flex-col justify-between transition group">
+            <div className="bg-[#0B1120]/85 backdrop-blur-md border border-slate-700/80 hover:border-emerald-500/50 rounded-2xl p-7 flex flex-col justify-between transition group shadow-xl">
               <div className="space-y-4">
                 <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition">
                   <Sprout className="w-6 h-6" />
@@ -589,7 +596,7 @@ export default function App() {
                 <h3 className="text-xl font-bold text-white">
                   Carbonização Lenta & Biochar Rural
                 </h3>
-                <p className="text-slate-400 text-sm leading-relaxed">
+                <p className="text-slate-300 text-sm leading-relaxed">
                   Implantação de sistemas compactos de pirólise lenta dimensionados para pequenos produtores rurais. Transforme passivos de biomassa em biocarvão (biochar) condicionador de solo e ativos de remoção de carbono.
                 </p>
               </div>
@@ -605,9 +612,16 @@ export default function App() {
       </section>
 
       {/* Calculadora Interativa de Captura de Carbono */}
-      <section id="calculadora" className="py-20 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-br from-[#111827] via-[#0F172A] to-[#0B1120] border border-emerald-500/25 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl">
+      <section id="calculadora" className="py-20 relative overflow-hidden isolate">
+        <img
+          src="/images/fundo-floresta.jpeg"
+          alt="Floresta tropical ao amanhecer"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-95 z-0 pointer-events-none"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0B1120]/40 via-[#0B1120]/20 to-[#0B1120]/45 z-[1] pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="bg-gradient-to-br from-[#111827]/90 via-[#0F172A]/85 to-[#0B1120]/90 backdrop-blur-md border border-emerald-500/30 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl">
             <div className="grid lg:grid-cols-12 gap-10 items-center">
               {/* Controles */}
               <div className="lg:col-span-6 space-y-6">
@@ -618,7 +632,7 @@ export default function App() {
                 <h2 className="text-3xl font-extrabold text-white">
                   Calculadora de Captura de Carbono e Biochar
                 </h2>
-                <p className="text-slate-400 text-sm leading-relaxed">
+                <p className="text-slate-300 text-sm leading-relaxed">
                   Estime o potencial de geração de biocarvão e sequestro equivalente de CO₂ a partir dos resíduos de biomassa da sua propriedade ou agroindústria utilizando nosso modelo de carbonização lenta.
                 </p>
 
@@ -653,7 +667,7 @@ export default function App() {
                       onInput={(e) => setBiomassTons(Number(e.target.value))}
                       className="w-full accent-emerald-500 cursor-pointer"
                     />
-                    <div className="flex justify-between text-xs text-slate-500 mt-1">
+                    <div className="flex justify-between text-xs text-slate-400 mt-1">
                       <span>5 t/mês (Pequeno Produtor)</span>
                       <span>150 t/mês (Agroindústria)</span>
                     </div>
@@ -662,7 +676,7 @@ export default function App() {
               </div>
 
               {/* Resultados + Envio de Lead */}
-              <div className="lg:col-span-6 bg-[#0B1120] border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6">
+              <div className="lg:col-span-6 bg-[#0B1120]/90 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400">
                   Resultado Estimado da Planta Compacta
                 </h3>
