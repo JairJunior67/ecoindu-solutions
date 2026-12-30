@@ -239,20 +239,20 @@ export default function App() {
       <section className="relative min-h-[88vh] flex items-center justify-center overflow-hidden isolate border-b border-emerald-500/20">
         {/* Vídeo de Fundo (scale-110 oculta as marcas d'água nos cantos) */}
         <video
-        src="/hero-impacto.mp4"
+          src="/hero-impacto.mp4"
           autoPlay
           muted
           loop
           playsInline
           poster="/images/hero-solar.jpg"
-          className="absolute inset-0 w-full h-full object-cover scale-110 opacity-70 z-0 pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover scale-110 opacity-95 z-0 pointer-events-none"
         >
           <source src="/hero-impacto.mp4" type="video/mp4" />
         </video>
 
-        {/* Camadas de contraste para leitura nítida da logo e do manifesto */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0B1120]/75 via-[#0B1120]/55 to-[#0B1120] z-[1] pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(11,17,32,0.25)_0%,rgba(11,17,32,0.85)_100%)] z-[1] pointer-events-none" />
+        {/* Camadas de contraste mais leves para deixar o vídeo mais claro e vivo */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0B1120]/30 via-[#0B1120]/15 to-[#0B1120] z-[1] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(11,17,32,0.05)_0%,rgba(11,17,32,0.45)_100%)] z-[1] pointer-events-none" />
 
         {/* Conteúdo Centralizado */}
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center flex flex-col items-center">
@@ -395,7 +395,7 @@ export default function App() {
                 <div>
                   <p className="text-white font-bold text-sm">Jair da Silva Junior</p>
                   <p className="text-xs text-slate-400">
-                    Mestre em Eficiência Energética e Sustentabilidade • Engenheiro Responsável (CREA-MS)
+                    Mestre em Eficiência Energética e Sustentabilidade • Responsável Técnico(CREA-MS)
                   </p>
                 </div>
                 <button
@@ -415,10 +415,10 @@ export default function App() {
         <img
           src="/images/hero-solar.jpg"
           alt="Painéis solares ao entardecer"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-55 z-0 pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-90 z-0 pointer-events-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1120]/95 via-[#0B1120]/75 to-[#0B1120]/45 z-[1] pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-[#0B1120] z-[1] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1120]/65 via-[#0B1120]/35 to-[#0B1120]/10 z-[1] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120]/80 via-transparent to-[#0B1120]/60 z-[1] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
